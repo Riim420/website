@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <title>Marketplace · ByteGuard IT Solutions</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Encrypted Google Pixel phones with GrapheneOS pre-installed. Secure hardware, privacy-first." />
+  <meta name="theme-color" content="#0f111a" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <link rel="shortcut icon" href="favicon.png?v=2" />
+  <link rel="icon" href="favicon.ico" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { primary: '#6366f1', accent: '#a855f7', bg: '#0f111a' },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+    function setTheme(t) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.theme = t;
+    }
+    (function initTheme(){
+      const stored = localStorage.theme;
+      if (stored) setTheme(stored);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+      else setTheme('light');
+    })();
+  </script>
+  <style>
+    .glass {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 40px 90px -20px rgba(99,102,241,0.2);
+      backdrop-filter: blur(14px);
+    }
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 700;
+    }
+    h2 {
+      font-weight: 600;
+    }
+    .badge {
+      background: linear-gradient(135deg,#7c3aed,#6366f1);
+      color:#fff;
+      padding:4px 12px;
+      border-radius:999px;
+      font-size:.65rem;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      display:inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0f111a] to-[#1f233e] text-gray-100">
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto p-6 flex flex-wrap justify-between items-center gap-4 relative z-10">
+    <div class="flex items-center gap-3">
+      <div aria-label="ByteGuard logo" class="w-10 h-10 flex-none bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-sm font-bold text-white">
+        BG
+      </div>
+      <div class="text-xl font-semibold tracking-wide">ByteGuard IT Solutions</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <nav class="hidden md:flex gap-6" aria-label="Main navigation">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="services.html" class="hover:underline">Services</a>
+        <a href="learn.html" class="hover:underline">Learn</a>
+        <a href="marketplace.html" class="hover:underline font-semibold">Marketplace</a>
+        <a href="contact.html" class="px-4 py-2 bg-indigo-600 rounded-md hover:bg-indigo-500 transition">Contact</a>
+      </nav>
+      <button id="menu-btn" aria-label="Menu" class="md:hidden px-3 py-2 bg-indigo-600 rounded-md hover:bg-indigo-500 transition">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav fallback -->
+  <nav id="nav" class="max-w-6xl mx-auto px-6 hidden md:hidden mb-4">
+    <div class="flex flex-col gap-2">
+      <a href="index.html" class="block px-2 py-1 hover:underline">Home</a>
+      <a href="about.html" class="block px-2 py-1 hover:underline">About</a>
+      <a href="services.html" class="block px-2 py-1 hover:underline">Services</a>
+      <a href="learn.html" class="block px-2 py-1 hover:underline">Learn</a>
+      <a href="marketplace.html" class="block px-2 py-1 font-semibold">Marketplace</a>
+      <a href="contact.html" class="block px-2 py-1 hover:underline">Contact</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-12 relative z-10">
+    <div class="glass p-10 rounded-2xl shadow-xl mb-12">
+      <h1 class="mb-4">Encrypted Pixel Phones</h1>
+      <p class="leading-relaxed mb-6">
+        ByteGuard IT Solutions now offers Google Pixel devices pre-installed with <strong>GrapheneOS</strong> — secure, privacy-focused, and fully configured phones delivered ready to use. No setup hassle, just strong encryption and ownership of your digital privacy.
+      </p>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Why choose this?</h2>
+          <ul class="list-disc list-inside space-y-2">
+            <li><strong>Privacy first:</strong> GrapheneOS is built to minimize data leakage and maximize control over your device.</li>
+            <li><strong>Ready to use:</strong> Installed, tested, and configured — plug in and go.</li>
+            <li><strong>Trusted hardware:</strong> Devices sourced from reputable refurbishers and verified before delivery.</li>
+            <li><strong>Full support:</strong> Setup help and follow-up assistance from ByteGuard IT Solutions.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Models available</h2>
+          <p>We offer every Google Pixel model from the <strong>Pixel 6</strong> up to the <strong>Pixel 9 Pro Fold</strong>, including all variants such as <em>Pixel 7</em>, <em>Pixel 7 Pro</em>, <em>Pixel 7a</em>, <em>Pixel 8</em>, <em>Pixel 8 Pro</em>, and more.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-4">How it works</h2>
+        <ol class="list-decimal list-inside space-y-3">
+          <li>You choose your preferred Pixel model.</li>
+          <li>We procure the device and install GrapheneOS with full encryption and hardening.</li>
+          <li>The phone is tested, packaged, and shipped to you ready to use.</li>
+          <li>Support from ByteGuard IT Solutions is available for setup or questions.</li>
+        </ol>
+      </div>
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-4">Pricing</h2>
+        <p>Our encrypted phones are priced between approximately <strong>3,500 SEK and 17,000 SEK</strong>, depending on model and variant. Each price includes the complete installation, configuration, and verification — ensuring you receive a secure, private device without any extra hassle.</p>
+        <div class="mt-4">
+          <div class="badge mb-2">Transparent & Fair</div>
+          <p class="text-sm">We believe everyone deserves privacy. The prices reflect the value of a professionally prepared, hardened phone delivered ready to protect your data.</p>
+        </div>
+      </div>
+    </div>
+
+<div class="glass p-8 rounded-xl mt-12">
+  <h2 class="text-2xl font-semibold mb-4">Ordering</h2>
+  <p>To place an order, you can either:</p>
+  <ul class="list-disc list-inside space-y-2 mb-4">
+    <li>Join our <a href="https://discord.gg/ywQ2mxB4Xz" class="text-indigo-400 hover:underline"> Discord marketplace</a> channel and send us a message with your desired Pixel model (e.g., Pixel 7 Pro, Pixel 8a, Pixel 9 Pro Fold) and any special preferences or questions.</li>
+    <li>Or simply <a href="contact.html" class="text-indigo-400 hover:underline">contact us through our website</a> like normal, and we’ll respond with a quote and details.</li>
+  </ul>
+  <p>Once confirmed, we handle procurement, installation, and shipment so your phone arrives secure and ready to use.</p>
+</div>
+
+
+    <div class="glass p-8 rounded-xl mt-12">
+      <h2 class="text-2xl font-semibold mb-4">FAQ</h2>
+      <div class="space-y-4">
+        <div>
+          <p class="font-semibold">Can I install my own apps?</p>
+          <p>Yes. GrapheneOS allows installing apps, though Google services are not included by default (optional sandboxed install via user choice).</p>
+        </div>
+        <div>
+          <p class="font-semibold">Is my data safe?</p>
+          <p>Yes. GrapheneOS is designed to minimize attack surface, enforce strong encryption, and give you control over permissions and tracking.</p>
+        </div>
+        <div>
+          <p class="font-semibold">Do you support other OSes?</p>
+          <p>Currently we offer GrapheneOS only, due to its privacy/security focus and compatibility with Pixel hardware.</p>
+        </div>
+      </div>
+    </div>
+
+<div class="glass p-8 rounded-xl mt-12">
+  <h2 class="text-2xl font-semibold mb-4">Need Help?</h2>
+  <p>If you have questions, need assistance choosing a model, or want help with setup, you can:</p>
+  <ul class="list-disc list-inside space-y-2 mb-4">
+    <li>Contact us directly through our <a href="contact.html" class="text-indigo-400 hover:underline">website contact page</a>.</li>
+    <li>Or send us a message in the Discord marketplace channel or DM us directly.</li>
+  </ul>
+  <p>We’re here to help you take control of your privacy.</p>
+</div>
+
+
+  </main>
+
+  <footer class="mt-20 border-t border-gray-700 py-10 relative z-10">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8 px-6">
+      <div>
+        <div class="font-bold mb-1 flex items-center gap-2">
+          <div class="w-6 h-6 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs">BG</div>
+          ByteGuard IT Solutions
+        </div>
+        <div>Stockholm, Sweden</div>
+        <div class="mt-2"><a href="mailto:byteguarditsolutions@gmail.com" class="text-indigo-400 hover:underline">byteguarditsolutions@gmail.com</a></div>
+      </div>
+      <div>
+        <div class="font-semibold mb-1">Quick Links</div>
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="hover:underline">Home</a>
+          <a href="about.html" class="hover:underline">About</a>
+          <a href="services.html" class="hover:underline">Services</a>
+          <a href="learn.html" class="hover:underline">Learn</a>
+          <a href="marketplace.html" class="hover:underline">Marketplace</a>
+          <a href="contact.html" class="hover:underline">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold mb-1">Stay Updated</div>
+        <form action="https://formspree.io/f/yourformid" method="POST" class="flex flex-col gap-2" aria-label="Subscribe to newsletter">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Email address" required class="px-3 py-2 rounded bg-gray-900 border border-gray-600 focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" class="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-500">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="text-center text-sm mt-6">&copy; ByteGuard IT Solutions 2025. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <title>Small Business IT Tips · ByteGuard IT Solutions</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Best practices for small business owners to maintain secure and reliable IT systems." />
+  <meta name="theme-color" content="#0f111a" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6366f1', accent:'#a855f7', bg:'#0f111a' } } } };
+    function setTheme(t){ document.documentElement.classList.toggle('dark', t==='dark'); document.documentElement.setAttribute('data-theme', t); localStorage.theme = t; }
+    (function(){ const s=localStorage.theme; if(s) setTheme(s); else if(window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark'); else setTheme('light'); })();
+  </script>
+  <style>
+    /* same styling as other pages */
+    *{scroll-behavior:smooth;transition:all .25s cubic-bezier(.4,.2,.2,1);}
+    body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(135deg,#0f111a 10%,#1f233e 40%,#0f111a 70%);background-size:300% 300%;animation:bg-shift 40s ease infinite;color:#e5e7eb;min-height:100%;}
+    [data-theme="light"] body{background:#f5f7fa;color:#1f2937;animation:none;}
+    @keyframes bg-shift{0%{background-position:0% 40%;}50%{background-position:100% 60%;}100%{background-position:0% 40%;}}
+    h1,h2{position:relative;}
+    h1::after,h2::after{content:'';position:absolute;inset:0;filter:blur(22px);opacity:.25;background:linear-gradient(135deg,#8b5cf6,#22d3ee);mix-blend-mode:screen;border-radius:6px;z-index:-1;}
+    .glass{position:relative;overflow:hidden;border-radius:1.5rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);box-shadow:0 35px 80px -25px rgba(99,102,241,0.2),0 0 25px rgba(139,92,246,0.25);backdrop-filter:blur(14px);}
+    [data-theme="light"] .glass{background:rgba(255,255,255,0.85);border:1px solid rgba(0,0,0,0.08);box-shadow:0 30px 70px -20px rgba(99,102,241,0.08);backdrop-filter:blur(12px);}
+    .glass::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(0,0,0,0.08));}
+    a,.link{position:relative;color:inherit;text-decoration:none;font-weight:500;padding-bottom:4px;}
+    a:hover,.link:hover{border-bottom:3px solid;border-image:linear-gradient(90deg,#a855f7,#6366f1) 1;}
+    button,a.button{position:relative;overflow:hidden;background:linear-gradient(135deg,#6366f1,#a855f7);color:white;padding:.75rem 1.75rem;border-radius:1.5rem;font-weight:600;box-shadow:0 16px 45px -5px rgba(168,117,255,0.35);display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;transition:transform .25s ease;}
+    button:hover,a.button:hover{transform:translateY(-1px) scale(1.02);}
+    button::before,a.button::before{content:'';position:absolute;inset:-4px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.1),transparent 60%);filter:blur(18px);opacity:0;transition:opacity .45s;border-radius:1.5rem;}
+    button:hover::before,a.button:hover::before{opacity:1;}
+    :focus-visible{outline:2px dashed #a855f7;outline-offset:3px;}
+
+    .subscribe-btn {
+  font-family: inherit;
+  padding: .75rem 1.75rem;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: white;
+  border: none;
+  border-radius: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 45px -5px rgba(168,117,255,0.35);
+  transition: transform .25s ease;
+}
+.subscribe-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 60%);
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity .45s;
+  border-radius: 1.5rem;
+}
+.subscribe-btn:hover::before {
+  opacity: 1;
+}
+.subscribe-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+  </style>
+</head>
+<body>
+  <header class="max-w-6xl mx-auto p-6 flex flex-wrap justify-between items-center gap-4 relative z-10">
+    <div class="flex items-center gap-3">
+      <div aria-label="ByteGuard logo" class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-sm font-bold text-white">BG</div>
+      <div class="text-xl font-semibold tracking-wide">ByteGuard IT Solutions</div>
+    </div>
+    <div class="flex items-center gap-4">
+      <nav class="md:flex gap-6" aria-label="Main navigation">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="services.html" class="hover:underline">Services</a>
+        <a href="learn.html" class="hover:underline font-semibold">Learn</a>
+        <a href="marketplace.html" class="hover:underline">Marketplace</a>
+        <a href="contact.html" class="px-4 py-2 bg-indigo-600 rounded-md hover:bg-indigo-500 transition">Contact</a>
+      </nav>
+      <button id="menu-btn" aria-label="Menu" class="md:hidden px-3 py-2 bg-indigo-600 rounded-md hover:bg-indigo-500 transition">☰</button>
+    </div>
+  </header>
+
+  <nav id="nav" class="max-w-6xl mx-auto px-6 hidden md:hidden mb-4">
+    <div class="flex flex-col gap-2">
+      <a href="index.html" class="block px-2 py-1 hover:underline">Home</a>
+      <a href="about.html" class="block px-2 py-1 hover:underline">About</a>
+      <a href="services.html" class="block px-2 py-1 hover:underline">Services</a>
+      <a href="learn.html" class="block px-2 py-1 font-semibold">Learn</a>
+      <a href="marketplace.html" class="block px-2 py-1 hover:underline">Marketplace</a>
+      <a href="contact.html" class="block px-2 py-1 hover:underline">Contact</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-12">
+    <div class="glass p-10 rounded-2xl shadow-xl mb-10">
+      <h1 class="text-4xl font-bold mb-4">Small Business IT Tips</h1>
+      <p class="leading-relaxed mb-4">
+        Best practices for small business owners to keep IT systems secure, reliable, and efficient without overcomplicating management or cost.
+      </p>
+    </div>
+
+    <div class="grid gap-10">
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">Asset Inventory</h2>
+        <p>Know what devices and software are in use. Maintain an up-to-date list so you can patch, secure, and replace proactively.</p>
+      </div>
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">Regular Backups</h2>
+        <p>Implement a 3-2-1 backup strategy: multiple copies, on different media, with one offsite. Test restores periodically.</p>
+      </div>
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">Access Control</h2>
+        <p>Grant employees only the access they need. Use strong passwords and multifactor authentication for critical systems.</p>
+      </div>
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">Update Policy</h2>
+        <p>Keep operating systems and applications updated. Automate security patches when possible and schedule maintenance windows.</p>
+      </div>
+      <div class="glass p-8 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-2">Incident Preparedness</h2>
+        <p>Have a simple response plan for outages, breaches, or data loss. Document who to contact and steps to contain damage.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-20 border-t border-gray-700 py-10">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8 px-6">
+      <div>
+        <div class="font-bold mb-1 flex items-center gap-2">
+          <div class="w-6 h-6 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs">BG</div>
+          ByteGuard IT Solutions
+        </div>
+        <div>Stockholm, Sweden</div>
+        <div class="mt-2"><a href="mailto:byteguarditsolutions@gmail.com" class="text-indigo-400 hover:underline">byteguarditsolutions@gmail.com</a></div>
+      </div>
+      <div>
+        <div class="font-semibold mb-1">Quick Links</div>
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="hover:underline">Home</a>
+          <a href="about.html" class="hover:underline">About</a>
+          <a href="services.html" class="hover:underline">Services</a>
+          <a href="learn.html" class="hover:underline font-semibold">Learn</a>
+          <a href="marketplace.html" class="hover:underline">Marketplace</a>
+          <a href="contact.html" class="hover:underline">Contact</a>
+        </div>
+      </div>
+<div>
+  <div class="font-semibold mb-1">Stay Updated</div>
+  <form class="flex flex-col gap-2" aria-label="Subscribe to newsletter">
+    <label for="email" class="sr-only">Email address</label>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <input id="email" name="email" type="email" placeholder="Email address" required
+        class="flex-1 px-4 py-2 rounded bg-[rgba(255,255,255,0.05)] border border-gray-600 focus:ring-2 focus:ring-indigo-500 placeholder:text-gray-400" />
+      <button type="submit" class="button subscribe-btn">Subscribe</button>
+    </div>
+  </form>
+</div>
+    </div>
+    <div class="text-center text-sm mt-6">&copy; ByteGuard IT Solutions 2025. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const nav = document.getElementById('nav');
+    menuBtn?.addEventListener('click', () => { nav?.classList.toggle('hidden'); });
+  </script>
+</body>
+</html>
